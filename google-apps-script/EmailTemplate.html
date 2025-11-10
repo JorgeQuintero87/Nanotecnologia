@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documento del Proyecto</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+        }
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .info-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .info-box p {
+            margin: 8px 0;
+        }
+        .info-box strong {
+            color: #667eea;
+            display: inline-block;
+            width: 80px;
+        }
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .confirm-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .confirm-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        .message {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            padding: 12px 15px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c757d;
+            border-top: 1px solid #dee2e6;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+        .attachment-icon {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .divider {
+            height: 1px;
+            background-color: #dee2e6;
+            margin: 25px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📄 Documento del Proyecto</h1>
+            <p>Sistema de Automatización - Nanotecnología</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <div class="greeting">
+                <p>Hola <strong>{{NOMBRE}}</strong>,</p>
+            </div>
+
+            <p>
+                Esperamos que te encuentres bien. Te enviamos el documento correspondiente al siguiente proyecto:
+            </p>
+
+            <div class="info-box">
+                <p><strong>Proyecto:</strong> {{PROYECTO}}</p>
+                <p><strong>Destinatario:</strong> {{NOMBRE}}</p>
+                <p><strong>Fecha:</strong> <span id="fecha"></span></p>
+            </div>
+
+            <div class="message">
+                <strong>📎 Documento adjunto:</strong> Encontrarás el documento en formato PDF adjunto a este correo.
+            </div>
+
+            <div class="divider"></div>
+
+            <p style="font-size: 15px; font-weight: 500; margin-bottom: 15px;">
+                Por favor, confirma la recepción de este documento:
+            </p>
+
+            <div class="button-container">
+                <a href="{{CONFIRMACION_URL}}" class="confirm-button">
+                    ✓ Confirmar Recepción
+                </a>
+            </div>
+
+            <p style="font-size: 13px; color: #6c757d; text-align: center; margin-top: 15px;">
+                Haz clic en el botón de arriba para confirmar que has recibido el documento
+            </p>
+
+            <div class="divider"></div>
+
+            <p style="font-size: 14px; color: #6c757d;">
+                <strong>Nota importante:</strong> Una vez confirmes la recepción, tu respuesta será registrada automáticamente en nuestro sistema.
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Sistema de Automatización - Nanotecnología</strong></p>
+            <p>Este es un correo automático. Por favor no respondas a este mensaje.</p>
+            <p style="margin-top: 10px;">
+                Si tienes alguna pregunta o problema, contacta con el administrador del sistema.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Insertar fecha actual
+        document.getElementById('fecha').textContent = new Date().toLocaleDateString('es-ES', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    </script>
+</body>
+</html>
